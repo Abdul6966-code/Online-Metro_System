@@ -1,16 +1,11 @@
 <?php
-session_start();
 require_once '../config/db.php';
-require_once '../includes/functions.php';
-require_passenger();
 
 header('Content-Type: application/json');
 
 $train_id = (int)($_GET['train_id'] ?? 0);
 if (!$train_id) { echo json_encode([]); exit; }
 
-// Return stations in route order (by their earliest departure as a from-station;
-// last station uses its to_station appearance).
 $stmt = $pdo->prepare("
     SELECT s.id, s.name FROM stations s
     WHERE s.id IN (

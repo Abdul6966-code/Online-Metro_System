@@ -326,7 +326,7 @@ include 'includes/header.php';
     setDisabled(true);
     fromSel.innerHTML = '<option>Loading...</option>';
     toSel.innerHTML   = '<option>Loading...</option>';
-    fetch('/OnlineMetroSystem/passenger/get_stations.php?train_id=' + trainId)
+    fetch('/OnlineMetroSystem/api/get_stations.php?train_id=' + trainId)
       .then(function(r) { return r.json(); })
       .then(function(data) { fillStations(data, selFrom, selTo); })
       .catch(function() {

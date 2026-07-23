@@ -59,6 +59,11 @@
 
     <li class="nav-section">Account</li>
     <li class="nav-item">
+      <a href="/OnlineMetroSystem/passenger/profile.php" class="<?= (basename($_SERVER['PHP_SELF'])=='profile.php')?'active':'' ?>">
+        <i class="fas fa-user-cog"></i> Profile Settings
+      </a>
+    </li>
+    <li class="nav-item">
       <a href="/OnlineMetroSystem/passenger/logout.php">
         <i class="fas fa-sign-out-alt"></i> Logout
       </a>

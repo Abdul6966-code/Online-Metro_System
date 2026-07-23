@@ -23,8 +23,10 @@ $filter = $_GET['status'] ?? '';
 
 $sql = "SELECT t.*, p.full_name as passenger_name, p.phone,
                se.seat_number,
-               s1.name as from_station, s2.name as to_station,
-               sc.departure_time, sc.arrival_time,
+               COALESCE(sf.name, s1.name) as from_station,
+               COALESCE(st.name, s2.name) as to_station,
+               COALESCE(t.journey_start_time, sc.departure_time) as dep_time,
+               COALESCE(t.journey_end_time, sc.arrival_time) as arr_time,
                tr.name as train_name
         FROM tickets t
         JOIN passengers p  ON p.id  = t.passenger_id
@@ -33,6 +35,8 @@ $sql = "SELECT t.*, p.full_name as passenger_name, p.phone,
         JOIN stations s1   ON s1.id = sc.from_station_id
         JOIN stations s2   ON s2.id = sc.to_station_id
         JOIN trains tr     ON tr.id = sc.train_id
+        LEFT JOIN stations sf ON sf.id = t.journey_from_station_id
+        LEFT JOIN stations st ON st.id = t.journey_to_station_id
         WHERE 1=1";
 $params = [];
 if ($search) {
@@ -99,7 +103,7 @@ include 'includes/header.php';
             </td>
             <td style="font-size:12px"><?= e($t['from_station']) ?> → <?= e($t['to_station']) ?></td>
             <td style="font-size:12px"><?= e($t['train_name']) ?></td>
-            <td style="font-size:12px"><?= format_dt($t['departure_time']) ?></td>
+            <td style="font-size:12px"><?= format_date($t['travel_date']) ?> <?= format_time($t['dep_time']) ?></td>
             <td><span class="badge bg-secondary"><?= e($t['seat_number']) ?></span></td>
             <td class="fw-bold text-success">Rs. <?= number_format($t['amount'], 0) ?></td>
             <td><?= status_badge($t['payment_method']) ?></td>

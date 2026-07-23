@@ -54,8 +54,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($cnt->fetchColumn() > 0) {
             set_flash('error', 'Cannot delete: passengers have upcoming bookings on this schedule.');
         } else {
-            $pdo->prepare("DELETE FROM schedules WHERE id=?")->execute([$sid]);
-            set_flash('success', 'Schedule deleted.');
+            try {
+                $pdo->prepare("DELETE FROM schedules WHERE id=?")->execute([$sid]);
+                set_flash('success', 'Schedule deleted.');
+            } catch (PDOException $e) {
+                set_flash('error', 'Cannot delete: this schedule has historical bookings or tickets associated with it.');
+            }
         }
 
     } elseif ($action === 'status') {

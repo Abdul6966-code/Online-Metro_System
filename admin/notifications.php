@@ -55,7 +55,6 @@ $schedules  = $pdo->query(
      JOIN trains tr   ON tr.id=sc.train_id
      JOIN stations s1 ON s1.id=sc.from_station_id
      JOIN stations s2 ON s2.id=sc.to_station_id
-     WHERE sc.departure_time >= CURDATE()
      ORDER BY sc.departure_time LIMIT 30"
 )->fetchAll();
 
@@ -140,7 +139,7 @@ include 'includes/header.php';
             <option value="">-- Select Schedule --</option>
             <?php foreach ($schedules as $sc): ?>
               <option value="<?= $sc['id'] ?>">
-                <?= e($sc['train_name']) ?> | <?= e($sc['from_st']) ?>→<?= e($sc['to_st']) ?> | <?= format_dt($sc['departure_time']) ?>
+                <?= e($sc['train_name']) ?> | <?= e($sc['from_st']) ?>→<?= e($sc['to_st']) ?> | <?= format_time($sc['departure_time']) ?>
               </option>
             <?php endforeach; ?>
           </select>
